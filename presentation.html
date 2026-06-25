@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes">
+<title>Dual-Antigen CAR-T Therapy — Which Strategy Clears Tumours Most Reliably?</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.css" id="theme">
+<style>
+  :root {
+    --ink:#16323a; --teal:#1f7a8c; --teal2:#2a9d8f; --amber:#e76f51; --bg:#f7f9fa;
+    --muted:#5b6f76; --line:#d8e5e0; --code-bg:#0f2a30;
+  }
+  .reveal { font-family:"Source Sans 3","Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); }
+  .reveal h1,.reveal h2,.reveal h3,.reveal h4 { text-transform:none; letter-spacing:0; color:var(--ink); font-weight:700; text-align:left; }
+  .reveal h1 { font-size:2.1em; line-height:1.15; }
+  .reveal h2 { font-size:1.5em; margin-bottom:.4em; }
+  .reveal h3 { font-size:1.1em; color:var(--teal); margin-bottom:.3em; }
+  .reveal p,.reveal li { font-size:0.78em; line-height:1.5; text-align:left; }
+  .reveal .slide-number { color:var(--muted); }
+  .reveal section { padding:0 5% 0 5%; }
+  .reveal pre { font-size:0.62em; line-height:1.35; text-align:left; border-radius:10px; margin:.3em 0; }
+  .reveal pre code { font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .reveal code { color:var(--teal); }
+  pre code.shell { color:#a7e8d6; background:var(--code-bg); padding:12px 16px; display:block; border-radius:10px; }
+  .tag { display:inline-block; background:var(--teal); color:#fff; border-radius:999px; padding:2px 12px; font-size:0.5em; letter-spacing:.08em; text-transform:uppercase; font-weight:700; vertical-align:middle; }
+  .tag.amber { background:var(--amber); } .tag.teal2 { background:var(--teal2); }
+  .kicker { color:var(--teal); font-size:0.62em; letter-spacing:.16em; text-transform:uppercase; font-weight:700; }
+  .lead { font-size:0.95em; line-height:1.45; color:var(--ink); }
+  .muted { color:var(--muted); }
+  table.cells { border-collapse:collapse; font-size:0.55em; width:100%; margin-top:.2em; }
+  table.cells th,table.cells td { border:1px solid var(--line); padding:4px 8px; text-align:left; vertical-align:top; }
+  table.cells th { background:#eef6f4; color:var(--ink); font-weight:700; }
+  table.cells tr:nth-child(even) td { background:#fbfdfc; }
+  .colname { font-family:"JetBrains Mono",monospace; color:var(--teal); font-weight:700; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .grid3 { display:grid; grid-template-columns:1.05fr 1fr 1fr; gap:14px; }
+  .card { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .card h3 { margin-top:0; }
+  .strat { border-top:4px solid var(--teal); }
+  .strat.d { border-top-color:var(--amber); }
+  .strat.v { border-top-color:var(--teal2); }
+  .pill { display:inline-block; background:#eef6f4; color:var(--teal); border-radius:6px; padding:1px 8px; font-family:"JetBrains Mono",monospace; font-size:0.7em; }
+  img.diagram { max-height:60vh; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  img.shot { max-height:62vh; border:1px solid var(--line); border-radius:10px; box-shadow:0 4px 18px rgba(22,50,58,.10); }
+  .caption { font-size:0.55em; color:var(--muted); margin-top:.4em; }
+  .num { color:var(--amber); font-weight:800; }
+  .reveal .progress { color:var(--teal); }
+  .reveal section.cover { text-align:center; }
+  .reveal section.cover h1 { text-align:center; }
+  .title-sub { color:var(--muted); font-size:0.7em; margin-top:.6em; }
+  .bigq { font-size:1.35em; font-weight:700; color:var(--ink); line-height:1.3; }
+  .check li { list-style:none; position:relative; padding-left:1.4em; }
+  .check li:before { content:"✓"; color:var(--teal2); position:absolute; left:0; font-weight:800; }
+  .cross li { list-style:none; position:relative; padding-left:1.4em; }
+  .cross li:before { content:"✗"; color:var(--amber); position:absolute; left:0; font-weight:800; }
+  .footnote { font-size:0.5em; color:var(--muted); position:absolute; bottom:18px; left:5%; right:5%; }
+  .stat { font-size:2.0em; font-weight:800; color:var(--teal); line-height:1; }
+  .statlabel { font-size:0.5em; color:var(--muted); text-transform:uppercase; letter-spacing:.1em; }
+  .arrow { color:var(--teal); font-weight:800; }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- 1. COVER -->
+<section class="cover">
+  <p class="kicker">MINZ 2026 · Challenge 3</p>
+  <h1>Dual-Antigen CAR-T Therapy:<br>Which Manufacturing Strategy Clears Tumours Most Reliably?</h1>
+  <p class="title-sub">A stochastic agent-based simulation framework<br>Ha Truong · 2026</p>
+  <p class="muted" style="font-size:0.55em;margin-top:1.2em">Use <span class="pill">→</span> / <span class="pill">Space</span> to advance · <span class="pill">Esc</span> for overview</p>
+</section>
+
+<!-- 2. WHY SIMULATE -->
+<section>
+  <p class="kicker">Why simulate?</p>
+  <h2>The decision is expensive to test in the lab</h2>
+  <p class="lead">A CAR-T product that recognises <strong>two</strong> tumour antigens can be manufactured in three structurally different ways. Choosing between them by experiment is slow, costly, and ethically bounded — and patient-to-patient variability means a single trial arm can mislead.</p>
+  <div class="grid2" style="margin-top:1em">
+    <div class="card">
+      <h3>What varies across patients</h3>
+      <ul>
+        <li>Tumour burden at infusion</li>
+        <li>Antigen expression (A vs B, per cell)</li>
+        <li>Infusion dose &amp; expansion fold</li>
+        <li>Effector product composition</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The question we ask</h3>
+      <p class="bigq">Which strategy maximises <span class="num">complete tumour clearance</span> — and does so <em>consistently</em> across realistic patients, not just on average?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. THREE STRATEGIES -->
+<section>
+  <p class="kicker">The three strategies</p>
+  <h2>Three ways to build a dual-antigen product</h2>
+  <div class="grid3">
+    <div class="card strat">
+      <h3><span class="tag">2s</span> Two single-CAR products</h3>
+      <p>Co-infuse an A-targeting product and a separate B-targeting product. Each cell sees one antigen.</p>
+    </div>
+    <div class="card strat d">
+      <h3><span class="tag amber">dCAR</span> Dual-CAR product</h3>
+      <p>Every infused cell carries dual A/B recognition — any one cell can engage antigen A, B, or both.</p>
+    </div>
+    <div class="card strat v">
+      <h3><span class="tag teal2">2v</span> Mixed two-vector</h3>
+      <p>Blend A-only, B-only, and dual cells in one product. Test whether the mix is more robust than either extreme.</p>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:1em;font-size:0.62em">The comparison only matters if cells are heterogeneous: per-cell antigen expression and receptor strength decide who kills whom.</p>
+</section>
+
+<!-- 4. MODELLING APPROACH -->
+<section>
+  <p class="kicker">Modelling approach</p>
+  <h2>A cell-cell agent model (1 agent = 1 cell)</h2>
+  <div class="grid2">
+    <div class="card cross">
+      <h3>Two extremes, both unsuitable</h3>
+      <ul>
+        <li><strong>Full per-cell model:</strong> 10<sup>8</sup>–10<sup>12</sup> tumour cells &mdash; infeasible interactively.</li>
+        <li><strong>Pure compartment model:</strong> drops cell-to-cell heterogeneity &mdash; the whole point of the dual-antigen comparison.</li>
+        <li><strong>Weighted representative chunks:</strong> transparent-ish, but the all-or-nothing chunk kill couples chunk count to calibration and is hard to explain.</li>
+      </ul>
+    </div>
+    <div class="card check">
+      <h3>What we use instead</h3>
+      <ul>
+        <li>A small population of <strong>individual cells</strong>: <span class="num">3000</span> tumour + <span class="num">150</span> CAR-T (E:T &asymp; 1:20). 1 agent = 1 cell, no weights.</li>
+        <li>A contact is one cell meeting one cell; a kill removes <strong>one cell</strong> &mdash; fine-grained, no lumpiness.</li>
+        <li>Per-cell heterogeneity retained: independent antigen &amp; receptor Beta draws.</li>
+        <li>Trade: small unweighted N can't reach in-vivo E:T ~1:6000 &mdash; absolute counts are sim-cell-scale; the <strong>ranking</strong> is the deliverable.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. BIG PICTURE DIAGRAM -->
+<section>
+  <p class="kicker">The whole simulator at a glance</p>
+  <h2>Loop structure</h2>
+  <img class="diagram" src="docs/loop_structure.png" alt="Simulation loop structure">
+  <p class="caption">Patients → strategies → time steps → contacts. Four nested loops; only the contact loop changes alive/dead state.</p>
+</section>
+
+<!-- 6. SIMPLIFIED LOOPS -->
+<section>
+  <p class="kicker">Simplified</p>
+  <h2>Four nested loops</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>1 · Virtual patients <span class="muted">(outer)</span></h3>
+      <p>For each patient, draw the shared disease once: tumour burden, dose multiplier, expansion fold.</p>
+    </div>
+    <div class="card">
+      <h3>2 · Strategies</h3>
+      <p>Re-run the <em>same</em> patient under 2s, dCAR, 2v with a rewound RNG stream, so the contrast is paired.</p>
+    </div>
+    <div class="card">
+      <h3>3 · Time steps</h3>
+      <p><code>seq(0, horizon, dt)</code>. Each step: <strong>snapshot</strong> first, then advance the dynamics.</p>
+    </div>
+    <div class="card">
+      <h3>4 · Contacts <span class="muted">(inner)</span></h3>
+      <p>A Poisson-drawn batch of one-on-one meetings where kill / divide / die are decided stochastically.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. INSIDE ONE CONTACT -->
+<section>
+  <p class="kicker">Inside one contact</p>
+  <h2>The decision flow of a single meeting</h2>
+  <img class="diagram" src="docs/contact_decision.png" alt="Single-contact decision flow" style="max-height:56vh">
+  <p class="caption">One effector meets one target. Target death and effector fate (divide / AICD / survive) are drawn separately from the same recognition signal.</p>
+</section>
+
+<!-- 8. GENERATING TUMOUR -->
+<section>
+  <p class="kicker">Population generation</p>
+  <h2>Building the tumour population</h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li><span class="num">3000</span> tumour cells per patient (varied by a lognormal multiplier).</li>
+        <li>Split across <strong>4 antigen groups</strong> by patient %: <code>A_high</code>, <code>B_high</code>, <code>AB_high</code>, <code>low_or_negative</code>.</li>
+        <li>Each cell draws <code>alphaA</code>, <code>alphaB</code> from a <strong>group-specific Beta</strong> — antigen intensity, fixed for life.</li>
+        <li>1 cell = 1 agent. No <code>weight</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <pre><code class="shell">groups <- c("A_high","B_high","AB_high","low_or_negative")
+n <- round(initial_tumour * patient_mult)   # e.g. 3000
+sampled <- sample(groups, n, TRUE, prob = fractions)
+# per cell:
+alphaA ~ Beta(shape1, shape2)   # group-specific
+alphaB ~ Beta(shape1, shape2)</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- 9. GENERATING CAR-T -->
+<section>
+  <p class="kicker">Population generation</p>
+  <h2>Building the CAR-T population</h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li><span class="num">150</span> CAR-T cells per patient (varied by a lognormal multiplier).</li>
+        <li>Typed <code>sA</code> / <code>sB</code> / <code>dAB</code> per the strategy's composition (2s/dCAR/2v).</li>
+        <li>Each draws <code>betaA</code>, <code>betaB</code> (receptor strength) and <code>s</code> (differentiation) from <strong>Beta</strong> at birth.</li>
+        <li>1 cell = 1 agent. E:T &asymp; 1:20.</li>
+      </ul>
+    </div>
+    <div>
+      <pre><code class="shell">types <- c("sA","sB","dAB")
+n <- round(dose * patient_mult)   # e.g. 150
+sampled <- sample(types, n, TRUE, prob = composition)
+# per cell:
+betaA ~ Beta(shape1, shape2)   # type-specific
+betaB ~ Beta(shape1, shape2)
+s     ~ Beta(shape1, shape2)   # differentiation</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- 10. CELL STRUCTURE -->
+<section>
+  <p class="kicker">Cell structure</p>
+  <h2>What each cell stores</h2>
+  <p class="lead muted" style="font-size:0.62em">Each agent is one row of a data frame. The two populations share only <code>alive</code>. No <code>weight</code> column &mdash; 1 agent = 1 cell.</p>
+  <div class="grid2">
+    <div>
+      <h3>Tumour target <span class="muted" style="font-size:0.7em">(4 cols, passive)</span></h3>
+      <table class="cells">
+        <tr><th>column</th><th>meaning</th></tr>
+        <tr><td><span class="colname">group</span></td><td>antigen group</td></tr>
+        <tr><td><span class="colname">alphaA</span></td><td>antigen-A intensity (Beta, fixed)</td></tr>
+        <tr><td><span class="colname">alphaB</span></td><td>antigen-B intensity (Beta, fixed)</td></tr>
+        <tr><td><span class="colname">alive</span></td><td>set false when killed</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>CAR-T effector <span class="muted" style="font-size:0.7em">(10 cols, active)</span></h3>
+      <table class="cells">
+        <tr><th>column</th><th>meaning</th></tr>
+        <tr><td><span class="colname">type</span></td><td>sA / sB / dAB</td></tr>
+        <tr><td><span class="colname">betaA, betaB</span></td><td>receptor strength (Beta, fixed)</td></tr>
+        <tr><td><span class="colname">s</span></td><td>differentiation (Beta, drifts up)</td></tr>
+        <tr><td><span class="colname">clone_id</span></td><td>lineage id (inherited)</td></tr>
+        <tr><td><span class="colname">alive</span></td><td>false on AICD / contraction death</td></tr>
+        <tr><td><span class="colname">age, generation, contacts, last_division_time</span></td><td>history (if age mode)</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 11. BETA AT BIRTH -->
+<section>
+  <p class="kicker">Birth values</p>
+  <h2>Beta distributions set every cell's identity at birth</h2>
+  <div class="grid2">
+    <div class="card check">
+      <h3>Drawn once, fixed for life</h3>
+      <ul>
+        <li><code>alphaA / alphaB</code> (tumour antigen) — per group, Beta(shape1, shape2).</li>
+        <li><code>betaA / betaB</code> (CAR-T receptor) — per type, Beta.</li>
+        <li><code>s</code> (differentiation) — Beta; the <em>only</em> trait that then evolves.</li>
+      </ul>
+      <p class="muted" style="font-size:0.62em">Daughters inherit the parent's <code>betaA/betaB</code> (clonal); they reset age &amp; counters.</p>
+    </div>
+    <div class="card">
+      <h3>Why Beta?</h3>
+      <p>Bounded on <span class="pill">[0,1]</span> — a natural fit for an <em>intensity / expression fraction</em>. Two shape parameters let us tune each group's mean <em>and</em> spread independently: high <code>shape1</code> ⇒ high expression; low spread ⇒ homogeneous population.</p>
+      <p class="muted" style="font-size:0.6em">e.g. <code>A_high</code> uses Beta(8,2): high, tight A expression. <code>low_or_negative</code> uses Beta(1.2,12): near-zero.</p>
+    </div>
+  </div>
+  <p class="muted" style="font-size:0.58em;margin-top:.8em">The heterogeneity that makes the dual-antigen comparison meaningful is injected <em>once</em>, per particle, at construction — not re-rolled on contact.</p>
+</section>
+
+<!-- 12. TIME STEP -->
+<section>
+  <p class="kicker">Time discretisation</p>
+  <h2>What is a time step?</h2>
+  <div class="grid2">
+    <div>
+      <pre><code class="shell">times <- seq(0, horizon_days, by = dt_days)
+# horizon = 120, dt = 1  ->  121 snapshots
+#   0, 1, 2, ... , 120</code></pre>
+      <ul>
+        <li><strong>horizon</strong> = how long we simulate (days).</li>
+        <li><strong>dt</strong> = granularity of each slice — one row of output per step.</li>
+        <li>Each step <strong>records state first</strong>, then advances — so t=0 is the untouched initial state.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Per step</h3>
+      <p><span class="arrow">①</span> Snapshot all populations → results row</p>
+      <p><span class="arrow">②</span> Age effectors</p>
+      <p><span class="arrow">③</span> Run the contact loop (Poisson budget)</p>
+      <p><span class="arrow">④</span> Apply end-of-step contraction</p>
+      <p class="muted" style="font-size:0.6em">Smaller dt ⇒ finer dynamics, slower run.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13. POISSON CONTACT BUDGET -->
+<section>
+  <p class="kicker">Contact budget <span class="tag" style="font-size:0.5em">new</span></p>
+  <h2>How many contacts per time step?</h2>
+  <div class="grid2">
+    <div>
+      <pre><code class="shell">target_availability = n_tgt / (n_eff + n_tgt)   # live-cell counts
+mean_contacts = kappa * dt * n_effectors
+              * target_availability
+n_contacts ~ Poisson(mean_contacts)        # then capped at
+           #   n_effectors * max_contacts_per_effector * dt</code></pre>
+      <ul>
+        <li>Each effector attempts ~<code>kappa</code> encounters/day; the fraction that hit tumour is the <em>availability</em>, so the rate <strong>falls to zero as tumour clears</strong>.</li>
+        <li><strong>Poisson</strong> &rArr; the per-step count is stochastic (a discrete-time Gillespie). A kill removes <strong>one cell</strong>.</li>
+        <li><strong>Per-effector ceiling</strong> (<code>m</code> contacts/cell/day, from synapse dwell + migration + refractory): bounds serial killing AND runtime; the cap ratio is <code>dt</code>-invariant.</li>
+      </ul>
+    </div>
+    <div class="card check">
+      <h3>Why this matters: dt-invariance</h3>
+      <ul>
+        <li>The mean scales with <code>dt</code>, so <strong>total contacts over a fixed horizon are stable across dt</strong>.</li>
+        <li>The old rule (fixed 5-per-effector-per-step) was <em>not</em> dt-invariant: halving dt silently doubled contacts and changed kinetics — a latent bug.</li>
+        <li>Verified: peak CAR-T varies only ~9% across an 8× dt refinement.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 14. WHO KILLS -->
+<section>
+  <p class="kicker">One-on-one meetings</p>
+  <h2>Who kills the target?</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Strictly one-on-one</h3>
+      <p><code>sample(..., size = 1)</code> draws exactly one effector and one target per contact (uniform — all cells equal) — there is no path to two effectors on one target.</p>
+      <p>The first successful kill draw removes the target from the live pool, so it can't be re-contacted. One draw = one kill = one killer; no double-counting.</p>
+    </div>
+    <div class="card">
+      <h3>No single effector monopolises</h3>
+      <p>There is no hard cap, but three soft mechanisms spread the work:</p>
+      <ul>
+        <li><strong>Weighted re-lottery</strong> every contact — all effectors re-eligible.</li>
+        <li><strong>AICD rises with engagement</strong>: serial killers accumulate <code>s</code> and face a growing death probability.</li>
+        <li><strong>Budget scales with the population</strong>, not one cell.</li>
+      </ul>
+      <p class="muted" style="font-size:0.58em">No swarming / additive damage — a documented limitation, not a bug.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15. SHINY APP 1 -->
+<section>
+  <p class="kicker">The Shiny app</p>
+  <h2>Simulation page</h2>
+  <img class="shot" src="screenshots/Simulation-Page.png" alt="Simulation page">
+  <p class="caption">Interactive inputs on the left; live plotly trajectories (tumour burden, CAR-T population, virtual patients) on the right.</p>
+</section>
+
+<!-- 16. SHINY APP 2 -->
+<section>
+  <p class="kicker">The Shiny app</p>
+  <h2>Configuration wizard</h2>
+  <img class="shot" src="screenshots/New-simulation-winzard.png" alt="Configuration wizard">
+  <p class="caption">Step-through wizard for population, product composition, and run settings — every run auto-saves to <code>runs/</code>.</p>
+</section>
+
+<!-- 17. RESULTS SCREENSHOT -->
+<section>
+  <p class="kicker">The Shiny app</p>
+  <h2>Comparing the three strategies</h2>
+  <img class="shot" src="screenshots/Result-compare-3stratergy.png" alt="Three-strategy comparison">
+  <p class="caption">Side-by-side clearance probability, trajectories, and a paired-bootstrap CI on the strategy differences.</p>
+</section>
+
+<!-- 18. METHODOLOGY -->
+<section>
+  <p class="kicker">How we compare</p>
+  <h2>A paired design with common random numbers</h2>
+  <div class="grid2">
+    <div class="card check">
+      <h3>Same patient, three strategies</h3>
+      <ul>
+        <li>Per patient: draw tumour, dose, expansion fold <strong>once</strong>.</li>
+        <li>Rewind the RNG, re-run under 2s / dCAR / 2v.</li>
+        <li>Patient-level variability <strong>cancels</strong> in the contrast.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What we estimate</h3>
+      <p><strong>Primary:</strong> <code>P_clear(strategy)</code> — fraction of patients clearing.</p>
+      <p><strong>Contrast:</strong> ΔP_clear between strategies, with a <strong>paired-bootstrap CI</strong>.</p>
+      <p><strong>Secondary:</strong> time-to-clearance, peak CAR-T, residual &amp; antigen-negative burden, mean differentiation, clonal diversity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 19. RESULTS (filled from real run) -->
+<section>
+  <p class="kicker">Results</p>
+  <h2>What the simulation found</h2>
+  <div id="results-body">
+    <p class="muted">Loading…</p>
+  </div>
+  <p class="muted" style="font-size:0.58em;margin-top:.6em">Cell-cell v2, 20 virtual patients, common-random-numbers paired comparison, clearance = residual &le; 10 cells (MRD-negative-style). Absolute P_clear is sim-cell-scale (E:T 1:20) — the ranking is the deliverable.</p>
+</section>
+
+<!-- 20. LIMITATIONS -->
+<section>
+  <p class="kicker">Honest caveats</p>
+  <h2>What this is — and isn't</h2>
+  <div class="grid2">
+    <div class="card cross">
+      <h3>Limitations</h3>
+      <ul>
+        <li><strong>Empirical calibration</strong>, not a clinical predictor — kinetic constants tuned so curves look realistic.</li>
+        <li><strong>E:T &asymp; 1:20</strong> is a simplification of in-vivo ~1:6000 &mdash; absolute counts &amp; P_clear are sim-cell-scale; the <em>ranking</em> is the deliverable.</li>
+        <li>No swarming, additive damage, serial killing, or finite dwell time.</li>
+        <li>Antigen-escape cells (low/neg) are slowly killable &mdash; partial clearance / persistence is the honest outcome at this E:T.</li>
+      </ul>
+    </div>
+    <div class="card check">
+      <h3>Done well</h3>
+      <ul>
+        <li>1 cell = 1 agent &mdash; transparent; kills are 1-cell-granular (no lumpiness).</li>
+        <li>Per-cell heterogeneity preserved &mdash; the comparison's foundation.</li>
+        <li>Poisson mass-action budget is <strong>dt-invariant</strong>; peak CAR-T lands at ~day 10 (clinical Tmax).</li>
+        <li>Paired CRN design &rArr; honest, low-variance strategy contrasts.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 21. TAKEAWAYS -->
+<section class="cover">
+  <p class="kicker">Takeaways</p>
+  <h2>A tractable model that keeps the biology that matters</h2>
+  <div class="grid3" style="text-align:left;margin-top:1em">
+    <div class="card"><h3>Cell-cell agents</h3><p>1 agent = 1 cell, no weights &mdash; transparent, 1-cell kill granularity, no lumpiness bias.</p></div>
+    <div class="card"><h3>Poisson contacts</h3><p>Mass-action over live-cell counts, dt-invariant, stochastic &mdash; peak CAR-T at ~day 10.</p></div>
+    <div class="card"><h3>Paired comparison</h3><p>Same patient under all three strategies &rArr; robust ranking (dCAR &gt; 2v &gt; 2s in residual tumour).</p></div>
+  </div>
+  <p class="title-sub" style="margin-top:1.4em">Caveat: E:T &asymp; 1:20 is a simplification &mdash; absolute P_clear is sim-cell-scale, the ranking is the deliverable. Next: swarming / serial-killing extensions.</p>
+</section>
+
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash:true, slideNumber:"c/t", progress:true, controls:true, overview:true,
+    transition:"slide", transitionSpeed:"fast",
+    width:1280, height:760, margin:0.06
+  });
+</script>
+<script>
+  // From a live 20-patient, 120-day, dt=1, seed=2026 common-random-numbers run
+  // (cell-cell v2, E:T ~1:20, clearance_threshold=10 cells = MRD-negative-style).
+  var RESULTS = [
+    { stategy:"2s",   pclear:"0.25", residual:"15.5", peak:"1,009" },
+    { stategy:"dCAR", pclear:"0.90", residual:"6.5",  peak:"1,021" },
+    { stategy:"2v",   pclear:"0.75", residual:"8.1",  peak:"1,014" }
+  ];
+  var RESULTS_NOTE = "dCAR clears most reliably (P_clear 0.90), 2v is a robust middle ground (0.75), 2s lags (0.25) — and residual tumour ranks the same way (6.5 < 8.1 < 15.5 cells). Peak CAR-T is ~equal across strategies (same dose &amp; expansion, peak at ~day 10), so the difference is driven by recognition, not population size. Absolute P_clear is sim-cell-scale (E:T 1:20); the ranking is the deliverable.";
+  function renderResults(){
+    var b = document.getElementById('results-body'); if(!b) return;
+    if(!RESULTS){ b.innerHTML = '<p class="muted">Results pending — run the comparison to populate.</p>'; return; }
+    var rows = RESULTS.map(function(r){
+      return '<div class="card" style="display:inline-block;width:30%;vertical-align:top;margin:6px">' +
+        '<p class="statlabel" style="text-align:center">'+r.stategy+'</p>' +
+        '<p class="stat" style="text-align:center">'+r.pclear+'</p>' +
+        '<p class="statlabel" style="text-align:center">P_clear (MRD&le;10 cells)</p>' +
+        '<p style="font-size:0.6em;text-align:center;margin-top:8px">mean residual: '+r.residual+' cells<br>mean peak CAR-T: '+r.peak+' cells</p></div>';
+    }).join('');
+    b.innerHTML = '<p class="lead" style="font-size:0.7em;margin-bottom:10px">'+RESULTS_NOTE+'</p><div style="text-align:center">'+rows+'</div>';
+  }
+  Reveal.on('ready', renderResults);
+  renderResults(); // DOM is already parsed (scripts at body end)
+</script>
+</body>
+</html>

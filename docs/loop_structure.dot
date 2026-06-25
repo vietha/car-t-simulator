@@ -1,0 +1,30 @@
+digraph loops {
+  rankdir=TB;
+  bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fillcolor="#eef5f3", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+
+  A [label="run_agent_simulation(params)\l  set.seed; strategies = 2s / dCAR / 2v\l"];
+  B [label="LOOP 1 — for each virtual patient (n_patients)", shape=diamond, fillcolor="#fff6e6"];
+  B1 [label="draw shared scalars (common random numbers):\l  tumour mult ~ LogN(0, 0.35)\l  dose mult ~ LogN(0, 0.20)\l  fold ~ Unif(expansion_min, max)\l  save RNG state\l"];
+  C [label="LOOP 2 — for each strategy", shape=diamond, fillcolor="#fff6e6"];
+  D [label="simulate_agent_one_strategy\l  restore RNG state  ->  same disease, new effector mix\l"];
+  E [label="build targets (260) + effectors (90)\l  expansion_capacity = dose x fold\l"];
+  F [label="LOOP 3 — for each time step\l  seq(0, horizon, dt)", shape=diamond, fillcolor="#fff6e6"];
+  R [label="record_agent_state()  ->  one results row\l  (snapshot taken BEFORE mutating state)\l"];
+  H [label="LOOP 4 — CONTACT LOOP\l  for contact in 1..n_contacts (kill / divide / die)", fillcolor="#e6f0fb"];
+  I [label="contraction: every live effector weight\l  *= exp(-contraction_rate x pressure x dt)\l"];
+  Z [label="bind_rows(rows)\l  -> per-(time, strategy, patient) results table\l", fillcolor="#e6f5ec"];
+
+  A -> B;
+  B -> B1;
+  B1 -> C;
+  C -> D;
+  D -> E;
+  E -> F;
+  F -> R [label="record snapshot"];
+  F -> Z [label="if last step: break"];
+  R -> H;
+  H -> I;
+  I -> F [label="next step", constraint=false];
+}

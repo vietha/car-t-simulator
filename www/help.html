@@ -1,0 +1,381 @@
+<div class="container-fluid">
+  <style>
+    .help-visual {
+      width: 100%;
+      max-width: 980px;
+      height: auto;
+      margin: 12px 0 18px;
+      border: 1px solid #d8e5e0;
+      border-radius: 8px;
+      background: #fbfdfc;
+    }
+    .help-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .help-mini-card {
+      border: 1px solid #d8e5e0;
+      border-radius: 8px;
+      padding: 12px;
+      background: #ffffff;
+    }
+    .help-mini-card h4 {
+      font-size: 1rem;
+      margin: 0 0 6px;
+    }
+    .help-note {
+      border-left: 4px solid #198f7a;
+      background: #eef9f5;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin: 12px 0;
+    }
+    .help-svg-text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      fill: #172c27;
+    }
+    .help-svg-muted { fill: #5d6d68; }
+    .help-svg-a { stroke: #d01c8b; fill: none; }
+    .help-svg-b { stroke: #2166ac; fill: none; }
+    .help-svg-green { stroke: #198f7a; fill: none; }
+    .help-svg-node { fill: #ffffff; stroke: #bcd5cc; stroke-width: 2; }
+    .help-svg-soft { fill: #eef9f5; stroke: #bcd5cc; stroke-width: 2; }
+    .help-svg-arrow { stroke: #198f7a; stroke-width: 3; fill: none; marker-end: url(#helpArrow); }
+  </style>
+
+  <h2>Help: CAR-T Strategy Simulator</h2>
+  <p class="text-muted">
+    Exploratory study-group tool for comparing dual-antigen CAR-T manufacturing
+    strategies. This is not a calibrated clinical prediction model.
+  </p>
+
+  <ul class="nav nav-pills mb-3" id="help-tabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="help-quick-tab" data-bs-toggle="pill" data-bs-target="#help-quick" type="button" role="tab">Quick View</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="help-loop-tab" data-bs-toggle="pill" data-bs-target="#help-loop" type="button" role="tab">Simulation Loop</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="help-beta-tab" data-bs-toggle="pill" data-bs-target="#help-beta" type="button" role="tab">A/B &amp; Beta</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="help-contact-tab" data-bs-toggle="pill" data-bs-target="#help-contact" type="button" role="tab">Contact Math</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="help-inputs-tab" data-bs-toggle="pill" data-bs-target="#help-inputs" type="button" role="tab">Inputs</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="help-results-tab" data-bs-toggle="pill" data-bs-target="#help-results" type="button" role="tab">Results</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="help-caveats-tab" data-bs-toggle="pill" data-bs-target="#help-caveats" type="button" role="tab">Caveats</button>
+    </li>
+  </ul>
+
+  <div class="tab-content" id="help-tab-content">
+    <div class="tab-pane fade show active" id="help-quick" role="tabpanel" aria-labelledby="help-quick-tab">
+      <h3>Quick View</h3>
+      <p>
+        The app simulates individual tumour cells and CAR-T cells, then compares
+        three manufacturing strategies across repeated virtual patients.
+      </p>
+      <ul>
+        <li><strong>2s:</strong> two separate single-CAR products: A-only plus B-only.</li>
+        <li><strong>dCAR:</strong> every CAR-T cell has dual A/B recognition.</li>
+        <li><strong>2v:</strong> mixed product containing A-only, B-only, and dual A/B cells.</li>
+      </ul>
+      <p>
+        The main question is not the exact clinical clearance probability. The
+        useful readout is whether one strategy gives deeper tumour reduction,
+        better clearance, or less residual antigen escape under the same model
+        assumptions.
+      </p>
+      <p>
+        Recommended first run: keep defaults, run all three strategies, inspect
+        tumour burden, CAR-T population, clearance probability, and residual
+        tumour by phenotype.
+      </p>
+    </div>
+
+    <div class="tab-pane fade" id="help-loop" role="tabpanel" aria-labelledby="help-loop-tab">
+      <h3>Simulation Loop</h3>
+      <p>The app repeats this simple workflow for each virtual patient and strategy:</p>
+      <svg class="help-visual" viewBox="0 0 980 300" role="img" aria-label="Simple simulation loop diagram">
+        <defs>
+          <marker id="helpArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L0,6 L9,3 z" fill="#198f7a"></path>
+          </marker>
+        </defs>
+        <rect x="20" y="24" width="940" height="248" rx="18" fill="#fbfdfc" stroke="#e4eee9"></rect>
+        <g class="help-svg-text" font-size="15" font-weight="700">
+          <rect class="help-svg-soft" x="48" y="90" width="128" height="72" rx="12"></rect>
+          <text x="112" y="120" text-anchor="middle">1. Patient</text>
+          <text x="112" y="143" text-anchor="middle" class="help-svg-muted" font-size="12">tumour + CAR-T</text>
+
+          <rect class="help-svg-node" x="218" y="90" width="128" height="72" rx="12"></rect>
+          <text x="282" y="120" text-anchor="middle">2. Strategy</text>
+          <text x="282" y="143" text-anchor="middle" class="help-svg-muted" font-size="12">2s / dCAR / 2v</text>
+
+          <rect class="help-svg-node" x="388" y="90" width="128" height="72" rx="12"></rect>
+          <text x="452" y="120" text-anchor="middle">3. Day step</text>
+          <text x="452" y="143" text-anchor="middle" class="help-svg-muted" font-size="12">advance time</text>
+
+          <rect class="help-svg-node" x="558" y="90" width="128" height="72" rx="12"></rect>
+          <text x="622" y="120" text-anchor="middle">4. Contacts</text>
+          <text x="622" y="143" text-anchor="middle" class="help-svg-muted" font-size="12">cell meets cell</text>
+
+          <rect class="help-svg-node" x="728" y="90" width="128" height="72" rx="12"></rect>
+          <text x="792" y="113" text-anchor="middle">5. Update</text>
+          <text x="792" y="136" text-anchor="middle" class="help-svg-muted" font-size="12">kill / divide</text>
+          <text x="792" y="151" text-anchor="middle" class="help-svg-muted" font-size="12">AICD / contract</text>
+        </g>
+        <path class="help-svg-arrow" d="M176 126 H210"></path>
+        <path class="help-svg-arrow" d="M346 126 H380"></path>
+        <path class="help-svg-arrow" d="M516 126 H550"></path>
+        <path class="help-svg-arrow" d="M686 126 H720"></path>
+        <path d="M792 170 C792 235 452 235 452 170" stroke="#198f7a" stroke-width="3" fill="none" marker-end="url(#helpArrow)" stroke-dasharray="7 6"></path>
+        <text x="620" y="226" class="help-svg-text help-svg-muted" font-size="14" text-anchor="middle">repeat next simulated day until horizon</text>
+        <path d="M858 126 H910 V238 H112 V170" stroke="#bcd5cc" stroke-width="2.4" fill="none" marker-end="url(#helpArrow)" stroke-dasharray="5 7"></path>
+        <text x="500" y="260" class="help-svg-text help-svg-muted" font-size="14" text-anchor="middle">after all days: compare recorded curves across strategies</text>
+      </svg>
+      <ol>
+        <li>Create tumour cells and infused CAR-T cells.</li>
+        <li>Pick one strategy: <strong>2s</strong>, <strong>dCAR</strong>, or <strong>2v</strong>.</li>
+        <li>Move forward one time step, usually one simulated day.</li>
+        <li>Let CAR-T and tumour cells contact each other.</li>
+        <li>Update target kill/survival, CAR-T division/AICD/survival, and CAR-T contraction.</li>
+        <li>Record counts and repeat until the time horizon ends.</li>
+      </ol>
+      <p>
+        One contact is one CAR-T cell meeting one tumour cell. A kill removes one
+        tumour cell. A division adds one daughter CAR-T cell.
+      </p>
+    </div>
+
+    <div class="tab-pane fade" id="help-beta" role="tabpanel" aria-labelledby="help-beta-tab">
+      <h3>A/B Groups And Beta Distributions</h3>
+      <p>
+        There are two different ideas in the app, and they should not be mixed:
+      </p>
+      <ul>
+        <li><strong>Group percentages</strong> choose how many tumour cells belong to each phenotype group.</li>
+        <li><strong>Beta distributions</strong> choose the actual per-cell antigen or CAR expression intensity inside each group.</li>
+      </ul>
+
+      <svg class="help-visual" viewBox="0 0 980 360" role="img" aria-label="Tumour group percentages then Beta-distributed alpha expression">
+        <defs>
+          <marker id="helpArrowBeta" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L0,6 L9,3 z" fill="#198f7a"></path>
+          </marker>
+        </defs>
+        <rect x="20" y="22" width="940" height="316" rx="18" fill="#fbfdfc" stroke="#e4eee9"></rect>
+        <text x="58" y="58" class="help-svg-text" font-size="18" font-weight="800">First choose cell group proportions</text>
+        <text x="570" y="58" class="help-svg-text" font-size="18" font-weight="800">Then draw per-cell alpha values</text>
+
+        <g transform="translate(58,90)">
+          <rect x="0" y="0" width="330" height="44" rx="8" fill="#f2f6f4" stroke="#d8e5e0"></rect>
+          <rect x="0" y="0" width="82.5" height="44" rx="8" fill="#d01c8b"></rect>
+          <rect x="82.5" y="0" width="82.5" height="44" fill="#2166ac"></rect>
+          <rect x="165" y="0" width="115.5" height="44" fill="#7b4bb2"></rect>
+          <rect x="280.5" y="0" width="49.5" height="44" rx="8" fill="#aeb8b3"></rect>
+          <text x="41" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">A 25%</text>
+          <text x="124" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">B 25%</text>
+          <text x="222" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">A+B 35%</text>
+          <text x="305" y="29" class="help-svg-text" font-size="12" text-anchor="middle">low</text>
+          <text x="165" y="72" class="help-svg-text help-svg-muted" font-size="13" text-anchor="middle">example default tumour mixture</text>
+        </g>
+
+        <path d="M410 112 C465 112 475 112 530 112" stroke="#198f7a" stroke-width="3" fill="none" marker-end="url(#helpArrowBeta)"></path>
+        <text x="470" y="98" class="help-svg-text help-svg-muted" font-size="13" text-anchor="middle">for each cell</text>
+
+        <g transform="translate(570,86)">
+          <rect x="0" y="0" width="338" height="218" rx="14" fill="#ffffff" stroke="#d8e5e0"></rect>
+          <text x="28" y="34" class="help-svg-text" font-size="15" font-weight="800">If this cell is A-high:</text>
+          <text x="28" y="61" class="help-svg-text help-svg-muted" font-size="13">alphaA comes from high expression</text>
+          <text x="28" y="84" class="help-svg-text help-svg-muted" font-size="13">alphaB comes from low bystander expression</text>
+
+          <line x1="36" y1="176" x2="292" y2="176" stroke="#c9d8d2" stroke-width="2"></line>
+          <line x1="36" y1="176" x2="36" y2="108" stroke="#c9d8d2" stroke-width="2"></line>
+          <path d="M38 174 C76 172 103 150 132 116 C160 84 214 100 260 141 C275 154 286 166 292 174" class="help-svg-a" stroke-width="3"></path>
+          <path d="M38 174 C52 128 74 104 102 112 C132 123 145 151 166 163 C193 178 240 177 292 176" class="help-svg-b" stroke-width="3"></path>
+          <line x1="242" y1="102" x2="242" y2="184" stroke="#d01c8b" stroke-width="2" stroke-dasharray="4 4"></line>
+          <line x1="72" y1="102" x2="72" y2="184" stroke="#2166ac" stroke-width="2" stroke-dasharray="4 4"></line>
+          <text x="242" y="202" class="help-svg-text" font-size="12" text-anchor="middle">alphaA high</text>
+          <text x="72" y="202" class="help-svg-text" font-size="12" text-anchor="middle">alphaB low</text>
+        </g>
+
+        <text x="490" y="330" class="help-svg-text help-svg-muted" font-size="14" text-anchor="middle">The group % and alphaA/alphaB values are different layers of randomness.</text>
+      </svg>
+
+      <h4>Step 1: choose tumour phenotype group</h4>
+      <p>
+        The inputs <strong>% A-high</strong>, <strong>% B-high</strong>,
+        <strong>% A+B-high</strong>, and <strong>% low/negative</strong> are
+        population mixture fractions. For example, if the tumour has 3000 cells
+        and A-high is 25%, roughly 750 cells are assigned to the A-high group.
+      </p>
+
+      <h4>Step 2: draw antigen expression for each cell</h4>
+      <p>
+        After a tumour cell is assigned to a group, the simulator samples its
+        antigen vector <code>alpha = (alphaA, alphaB)</code>. These values are
+        continuous intensities from 0 to 1.
+      </p>
+      <table class="table table-sm table-striped">
+        <thead>
+          <tr><th>Tumour group</th><th>alphaA</th><th>alphaB</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A-high</td><td>high Beta draw</td><td>low Beta draw</td><td>mostly A expression</td></tr>
+          <tr><td>B-high</td><td>low Beta draw</td><td>high Beta draw</td><td>mostly B expression</td></tr>
+          <tr><td>A+B-high</td><td>high Beta draw</td><td>high Beta draw</td><td>both antigens expressed</td></tr>
+          <tr><td>low/negative</td><td>low Beta draw</td><td>low Beta draw</td><td>escape-like cells</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Important: <code>alphaA</code> and <code>alphaB</code> are independent
+        intensities. They are <strong>not</strong> percentages and do
+        <strong>not</strong> need to sum to 1 or 100%.
+      </p>
+
+      <h4>CAR-T beta and maturity s</h4>
+      <p>
+        CAR-T cells also get an expression vector
+        <code>beta = (betaA, betaB)</code>. A-only cells have
+        <code>betaB = 0</code>; B-only cells have <code>betaA = 0</code>; dual
+        cells draw both. The maturity state <code>s</code> is also Beta-drawn at
+        birth, then updated by stimulation history.
+      </p>
+      <p>
+        In a Beta distribution, the mean is
+        <code>shape1 / (shape1 + shape2)</code>. Larger shape values make the
+        distribution tighter; smaller values make it more heterogeneous. Edit
+        these in <strong>Settings &rarr; Tumour Alpha Vectors</strong> and
+        <strong>Settings &rarr; CAR-T Beta And Maturity</strong>.
+      </p>
+      <div class="help-card-grid">
+        <div class="help-mini-card">
+          <h4>High expression example</h4>
+          <svg viewBox="0 0 260 120" role="img" aria-label="Beta 8 2 high expression curve">
+            <line x1="28" y1="92" x2="238" y2="92" stroke="#c9d8d2" stroke-width="2"></line>
+            <path d="M30 90 C58 90 82 86 108 72 C136 56 161 30 190 24 C213 20 230 52 238 90" stroke="#d01c8b" stroke-width="4" fill="none"></path>
+            <line x1="196" y1="20" x2="196" y2="98" stroke="#d01c8b" stroke-width="2" stroke-dasharray="4 4"></line>
+            <text x="130" y="112" text-anchor="middle" class="help-svg-text" font-size="12">Beta(8,2), mean 0.80</text>
+          </svg>
+        </div>
+        <div class="help-mini-card">
+          <h4>Low expression example</h4>
+          <svg viewBox="0 0 260 120" role="img" aria-label="Beta 1.2 12 low expression curve">
+            <line x1="28" y1="92" x2="238" y2="92" stroke="#c9d8d2" stroke-width="2"></line>
+            <path d="M30 90 C36 32 54 20 78 31 C105 43 121 72 145 84 C174 96 205 94 238 92" stroke="#2166ac" stroke-width="4" fill="none"></path>
+            <line x1="48" y1="20" x2="48" y2="98" stroke="#2166ac" stroke-width="2" stroke-dasharray="4 4"></line>
+            <text x="130" y="112" text-anchor="middle" class="help-svg-text" font-size="12">Beta(1.2,12), mean 0.09</text>
+          </svg>
+        </div>
+        <div class="help-mini-card">
+          <h4>More heterogeneous</h4>
+          <svg viewBox="0 0 260 120" role="img" aria-label="Broad beta distribution curve">
+            <line x1="28" y1="92" x2="238" y2="92" stroke="#c9d8d2" stroke-width="2"></line>
+            <path d="M30 90 C58 72 82 52 111 43 C146 32 181 48 211 70 C225 80 234 88 238 92" stroke="#198f7a" stroke-width="4" fill="none"></path>
+            <line x1="130" y1="36" x2="130" y2="98" stroke="#198f7a" stroke-width="2" stroke-dasharray="4 4"></line>
+            <text x="130" y="112" text-anchor="middle" class="help-svg-text" font-size="12">lower shapes = wider spread</text>
+          </svg>
+        </div>
+      </div>
+      <div class="help-note">
+        <strong>Interpretation:</strong> group percentages decide how many cells
+        are A-high, B-high, A+B-high, or low/negative. Beta distributions decide
+        how strong each cell's actual surface expression is after it is assigned
+        to a group.
+      </div>
+    </div>
+
+    <div class="tab-pane fade" id="help-contact" role="tabpanel" aria-labelledby="help-contact-tab">
+      <h3>Contact Math</h3>
+      <p>
+        When a CAR-T cell contacts a tumour cell, matched A and B channels create
+        a recognition signal:
+      </p>
+      <pre>uA = betaA * alphaA
+uB = betaB * alphaB
+g(u) = u ^ match_sensitivity
+phi = 1 - (1 - g(uA)) * (1 - g(uB))</pre>
+      <p>
+        <code>phi</code> is near 0 for weak/no matching and near 1 for strong
+        recognition. It then affects target killing, CAR-T division, AICD, and
+        stimulation-driven change in <code>s</code>.
+      </p>
+      <p>
+        Contacts are stochastic. The app draws a number of contacts from a
+        mass-action process:
+      </p>
+      <pre>mean_contacts = kappa * dt_days * n_effectors * target_availability
+n_contacts ~ Poisson(mean_contacts)</pre>
+      <p>
+        The draw is capped by <code>max_contacts_per_effector</code> to prevent
+        one CAR-T cell from making unlimited contacts in one day.
+      </p>
+      <p>
+        <img src="contact_decision.png" alt="Single-contact decision flow" style="max-width:100%; height:auto; border:1px solid #d8e5e0; border-radius:8px;">
+      </p>
+    </div>
+
+    <div class="tab-pane fade" id="help-inputs" role="tabpanel" aria-labelledby="help-inputs-tab">
+      <h3>Important Inputs</h3>
+      <ul>
+        <li><strong>Random seed:</strong> makes stochastic runs reproducible.</li>
+        <li><strong>Virtual patients:</strong> number of repeated simulations.</li>
+        <li><strong>Time horizon:</strong> follow-up duration. 60 days can be too short for high tumour or low/negative escape.</li>
+        <li><strong>Initial tumour burden:</strong> starting tumour cell count in the interactive cell-cell model.</li>
+        <li><strong>Total CAR-T dose:</strong> starting CAR-T cell count in the model.</li>
+        <li><strong>Antigen composition:</strong> tumour group mixture: A-high, B-high, A+B-high, low/negative.</li>
+        <li><strong>2v composition:</strong> A-only, B-only, dual-cell mixture for the 2v product.</li>
+        <li><strong>Expansion capacity fold:</strong> resource ceiling for CAR-T growth.</li>
+        <li><strong>Base kill rate:</strong> strength of target-death probability after contact.</li>
+        <li><strong>Match sensitivity:</strong> exponent in <code>g(u) = u^m</code>; higher makes recognition more switch-like.</li>
+        <li><strong>Mitosis strength:</strong> contact-driven CAR-T division.</li>
+        <li><strong>AICD rate:</strong> activation-induced CAR-T death.</li>
+        <li><strong>Contraction rate:</strong> CAR-T loss after time steps, especially when tumour stimulation is scarce.</li>
+        <li><strong>Contact rate kappa:</strong> expected contacts per effector per day when targets are abundant.</li>
+        <li><strong>Age/history:</strong> optional; tracks literal age, generation, contacts, and last division time.</li>
+      </ul>
+    </div>
+
+    <div class="tab-pane fade" id="help-results" role="tabpanel" aria-labelledby="help-results-tab">
+      <h3>Result Meanings</h3>
+      <ul>
+        <li><strong>Tumour burden:</strong> lower and faster decline means better tumour control.</li>
+        <li><strong>CAR-T population:</strong> should rise, peak, then contract from model dynamics.</li>
+        <li><strong>Clearance probability:</strong> fraction of virtual patients below the clearance threshold at/within the horizon.</li>
+        <li><strong>Median time to clearance:</strong> typical clearance day among simulations that cleared.</li>
+        <li><strong>Observed time to peak:</strong> day where the simulated CAR-T population is maximal.</li>
+        <li><strong>Residual low/negative tumour:</strong> possible antigen-escape burden.</li>
+        <li><strong>Residual A/B phenotype:</strong> remaining tumour split by A+ B+, A+ B-, A- B+, A- B- using the antigen-positive threshold.</li>
+        <li><strong>Outcomes tab CI:</strong> Wilson CI for clearance and paired-bootstrap CI for strategy differences.</li>
+      </ul>
+      <p>
+        All plots are interactive: hover for values, click legends to hide/show
+        strategies, and use the plot toolbar to zoom or reset.
+      </p>
+    </div>
+
+    <div class="tab-pane fade" id="help-caveats" role="tabpanel" aria-labelledby="help-caveats-tab">
+      <h3>Caveats</h3>
+      <ul>
+        <li><strong>1 agent = 1 cell</strong>, but the population is kept small for interactivity. Defaults are sim-cell-scale, not clinical burden scale.</li>
+        <li><strong>No intrinsic tumour growth</strong> is currently included; tumour count changes through killing/survival.</li>
+        <li><strong>Absolute P_clear is not clinical probability.</strong> Use the app to compare strategy behaviour under assumptions.</li>
+        <li><strong>Low/negative cells can block full clearance</strong>, especially with a short 60-day horizon.</li>
+        <li><strong>Saved runs on shinyapps.io are not permanent storage.</strong> They may disappear after redeploy or instance restart.</li>
+      </ul>
+      <p>
+        The most robust interpretation is relative: which strategy gives lower
+        residual tumour, stronger clearance, or more antigen-escape control under
+        the chosen parameter set?
+      </p>
+    </div>
+  </div>
+</div>

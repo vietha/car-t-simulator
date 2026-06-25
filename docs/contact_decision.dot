@@ -1,0 +1,25 @@
+digraph contact {
+  rankdir=TB;
+  bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fillcolor="#eef5f3", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+
+  S [label="pick 1 effector + 1 target\l  (weighted by cell weight)\l"];
+  P [label="phi = recognition(beta x alpha)\l  s drifts up on engagement\l"];
+  T [label="TUMOUR cell killed?\l  runif < toxicity_prob", shape=diamond, fillcolor="#fff6e6"];
+  TK [label="target alive = FALSE\l  cumulative_kills += weight\l", fillcolor="#fdecea"];
+  TS [label="target survives", fillcolor="#e6f5ec"];
+  E [label="EFFECTOR fate\l  fate_draw = runif", shape=diamond, fillcolor="#fff6e6"];
+  ED [label="DIVIDE\l  add daughter (+0.35x weight)\l", fillcolor="#e6f5ec"];
+  EA [label="DIE: AICD (alive = FALSE)", fillcolor="#fdecea"];
+  ES [label="SURVIVE this contact", fillcolor="#e6f5ec"];
+
+  S -> P -> T;
+  T -> TK [label="yes"];
+  T -> TS [label="no"];
+  TK -> E;
+  TS -> E;
+  E -> ED [label="< mitosis_prob"];
+  E -> EA [label="< mitosis + aicd"];
+  E -> ES [label="else"];
+}
